@@ -2,6 +2,9 @@
 
 A Cloudflare Workers-based email receiving app. It supports API-driven mailbox creation, message retrieval, and verification-code detection.
 
+基于Cloudflare的Worker实现的临时邮箱，目前只有接收邮件的功能，通过API交互，可以自动识别出验证码并返回。
+部署简单。
+
 ## Features
 
 - Create mailbox addresses via API
@@ -10,42 +13,6 @@ A Cloudflare Workers-based email receiving app. It supports API-driven mailbox c
 - Extract verification codes from subject/body
 
 ## Deployment
-
-1. Create a D1 database and update `wrangler.toml` with the real `database_id`.
-2. Set your email domain in `wrangler.toml` (`MAIL_DOMAIN`).
-3. Install deps.
-
-```bash
-npm install
-```
-
-4. Apply schema to the **remote** D1 (recommended for production).
-
-```bash
-npx wrangler d1 execute DB --remote --file=./schema.sql
-```
-
-If you are using `wrangler dev --local`, apply schema to the local D1 instead:
-
-```bash
-npx wrangler d1 execute DB --local --file=./schema.sql
-```
-
-5. (Recommended) Set an API token.
-
-```bash
-wrangler secret put API_TOKEN
-```
-
-6. Deploy.
-
-```bash
-npm run deploy
-```
-
-7. Configure Cloudflare Email Routing for your domain and set the catch-all rule to this Worker.
-
-## 部署流程（含登录与建库）
 
 1. 登录 Cloudflare：
 
